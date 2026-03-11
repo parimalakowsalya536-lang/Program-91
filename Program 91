@@ -1,0 +1,33 @@
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    # Add edge
+    def add_edge(self, u, v):
+        if u not in self.graph:
+            self.graph[u] = []
+        self.graph[u].append(v)
+
+    # DFS function
+    def dfs(self, node, visited):
+        visited.add(node)
+        print(node, end=" ")
+
+        for neighbour in self.graph.get(node, []):
+            if neighbour not in visited:
+                self.dfs(neighbour, visited)
+
+# Create graph
+g = Graph()
+
+g.add_edge('A', 'B')
+g.add_edge('A', 'C')
+g.add_edge('B', 'D')
+g.add_edge('B', 'E')
+g.add_edge('C', 'F')
+g.add_edge('E', 'G')
+
+visited = set()
+
+print("DFS Traversal starting from node A:")
+g.dfs('A', visited)
